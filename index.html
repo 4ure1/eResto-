@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script>(function(){try{var t=localStorage.getItem('eresto-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eResto — Découvrez les meilleurs restaurants près de chez vous</title>
+  <meta name="description" content="Réservez une table, commandez vos plats préférés et profitez d'une expérience culinaire simple et rapide avec eResto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <!-- Précharge les images critiques pour qu'elles arrivent en parallèle de la page -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/chitir-resto.jpg">
+  <link rel="preload" as="image" href="assets/images/le-verdoyant.jpg">
+  <link rel="preload" as="image" href="assets/images/leau-vive.jpg">
+  <link rel="preload" as="image" href="assets/images/belchicken-burkina.jpg">
+</head>
+<body class="landing-page">
+
+  <!-- Barre de navigation -->
+  <header style="background: var(--cream-bg); border-bottom: 1px solid rgba(0,0,0,0.04); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);">
+    <nav class="landing-nav">
+      <a href="index.html" class="landing-brand">
+        <span class="material-symbols-outlined landing-brand-icon">restaurant</span>
+        eRESTO
+      </a>
+
+      <ul class="landing-nav-links">
+        <li><a href="index.html" class="landing-nav-link active">Accueil</a></li>
+        <li><a href="pages/client/restaurants.html" class="landing-nav-link">Restaurants</a></li>
+        <li><a href="pages/public/a-propos.html" class="landing-nav-link">À propos</a></li>
+      </ul>
+
+      <div class="landing-nav-actions">
+        <a href="pages/auth/connexion.html" class="btn-landing-outline">Connexion</a>
+        <a href="pages/auth/inscription.html" class="btn-landing-solid">Inscription</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteneur principal -->
+  <main class="landing-container">
+
+    <!-- Section héro -->
+    <section class="hero-section">
+      <div>
+        <div class="hero-eyebrow">Bienvenue sur <span style="text-transform: none">eRESTO</span></div>
+        <h1 class="hero-title">Découvrez les meilleurs restaurants près de chez vous</h1>
+        <p class="hero-subtitle">
+          Réservez une table, commandez vos plats préférés et profitez d'une expérience culinaire simple et rapide.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <a href="pages/client/restaurants.html" class="hero-cta-btn">
+              Découvrir les restaurants
+              <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="hero-search-box">
+            <input type="text" class="hero-search-input" placeholder="Rechercher un restaurant..." id="hero-search-input">
+            <button class="hero-search-btn" aria-label="Rechercher" onclick="document.getElementById('restaurants').scrollIntoView({behavior:'smooth'})">
+              <span class="material-symbols-outlined" style="font-size:20px">search</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <img
+          src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+          alt="Table garnie de délicieux plats"
+          class="hero-img"
+          fetchpriority="high"
+          decoding="async"
+          width="1000"
+          height="380"
+        >
+      </div>
+    </section>
+
+    <!-- Feature Cards Section -->
+    <section class="features-grid" id="apropos">
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background:#edf2ff; color:#3b82f6">
+          <span class="material-symbols-outlined">calendar_today</span>
+        </div>
+        <h3 class="feature-title">Réservation instantanée</h3>
+        <p class="feature-desc">Réservez une table en quelques secondes sans attendre au téléphone.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background:#f0fdf4; color:#22c55e">
+          <span class="material-symbols-outlined">verified</span>
+        </div>
+        <h3 class="feature-title">Restaurants vérifiés</h3>
+        <p class="feature-desc">Des établissements sélectionnés avec soin pour garantir la meilleure qualité.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background:#fef2f2; color:#ef4444">
+          <span class="material-symbols-outlined">rocket_launch</span>
+        </div>
+        <h3 class="feature-title">Commande rapide</h3>
+        <p class="feature-desc">Commandez vos plats préférés et faites-vous livrer ou emportez sans attendre.</p>
+      </div>
+    </section>
+
+    <!-- Section Restaurants populaires -->
+    <section id="restaurants" style="margin-bottom: 60px;">
+      <div class="section-header-row">
+        <h2 class="section-title-lg">Restaurants populaires</h2>
+        <button id="view-all-restaurants-btn" class="link-all" style="background:none;border:none;cursor:pointer;font-family:inherit" onclick="window.location.href='pages/client/restaurants.html'">
+          Voir tout
+          <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Contenu généré dynamiquement -->
+      <div class="restaurants-grid" id="restaurants-grid-container">
+        <!-- Généré dynamiquement par js/landing.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">eResto</div>
+        <p class="footer-tagline">Votre guide gourmand au quotidien.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Informations</h4>
+        <ul class="footer-links">
+          <li><a href="pages/public/a-propos.html" class="footer-link">À propos</a></li>
+          <li><a href="pages/public/a-propos.html#faq" class="footer-link">FAQ</a></li>
+          <li><a href="#" class="footer-link">Mentions légales</a></li>
+          <li><a href="#" class="footer-link">Politique de confidentialité</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Suivez-nous</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Facebook</a></li>
+          <li><a href="#" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">X</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
